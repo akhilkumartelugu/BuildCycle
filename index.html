@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BuildCycle</title>
+<meta name="description" content="BuildCycle: scan leftover construction material, get reuse ideas and a price range, and list it for nearby buyers."><meta property="og:title" content="BuildCycle"><meta property="og:description" content="AI-powered marketplace for reusable construction waste."><meta name="theme-color" content="#173a2e"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="load" aria-hidden="true"><img src="logo.png" alt="BuildCycle" style="display:block;height:72px;width:auto"></div>
+<header><a class="logo" href="#home" aria-label="BuildCycle home" style="text-decoration:none"><img src="logo.png" alt="BuildCycle" style="display:block;height:40px;width:auto"></a><button id="hb" class="ib" aria-label="Menu" aria-expanded="false">☰</button>
+<nav id="nav"><a href="#home">Home</a><a href="#scanner">AI Scanner</a><div class="dd"><a href="#market">Marketplace ▾</a><div class="dm" id="dm"></div></div><a href="#sell">Sell Materials</a><a href="#saved">Saved</a><a href="#dashboard">Dashboard</a></nav><span><button id="th" class="ib" aria-label="Switch dark or light theme">◐</button> <a href="#account" class="ib"><span id="acl">Sign in</span></a></span></header>
+<main><div id="bc" class="mut" style="margin-bottom:12px;font-size:14px"></div>
+
+<section class="v" id="v-home">
+<div class="hero"><h1>BuildCycle</h1><p>An AI-powered platform that identifies reusable construction waste and connects sellers with buyers.</p>
+<a class="btn" href="#scanner">Scan a material</a><a class="btn ghost" href="#market">Browse marketplace</a></div>
+<h2>The problem</h2>
+<div class="g"><div class="c"><h3>Who faces it</h3><p>Builders, demolition crews and renovators left with leftover materials.</p></div>
+<div class="c"><h3>Why it matters</h3><p>Reusable bricks, wood and metal end up in landfill instead of new projects.</p></div>
+<div class="c"><h3>Why current options fall short</h3><p>No easy way to identify, value and sell used materials nearby.</p></div></div>
+<h2>How it works</h2>
+<ol class="steps"><li>Seller uploads an image</li><li>AI identifies the material</li><li>System suggests reuse</li><li>Seller adds quantity, price and location</li><li>Listing goes live</li><li>Buyers search and contact sellers</li></ol>
+<h2>What can be reused</h2><p><button class="ib" id="mp" aria-label="Previous">←</button> <button class="ib" id="mn" aria-label="Next">→</button></p><div class="g" id="matgrid"></div>
+<div class="g" id="cn" style="margin-top:40px"></div><h2>Built-in extras</h2>
+<div class="g"><div class="c"><h3>Reuse matching score</h3><p>Ranks listings against what each buyer searches for.</p></div>
+<div class="c"><h3>Eco impact estimator</h3><p>Shows waste diverted from disposal.</p></div>
+<div class="c"><h3>Nearby discovery</h3><p>Finds available materials by location.</p></div>
+<div class="c"><h3>Smart alternatives</h3><p>Compares reused options with buying new.</p></div></div>
+<h2>Questions</h2><details class="c"><summary>How is my material priced?</summary><p>You get an estimated range from the material and quantity. You set the final price.</p></details><details class="c"><summary>What if the photo is unclear?</summary><p>It is marked Requires inspection, or you pick the category yourself.</p></details><details class="c"><summary>How do buyers find me?</summary><p>Buyers search by material and area, and listings are ranked by reuse match and distance.</p></details>
+</section>
+
+<section class="v" id="v-scanner" hidden>
+<h2 style="margin-top:0">AI Scanner</h2>
+<p class="mut">Upload a photo of the material. You get a category, condition, reuse ideas, price range and eco impact.</p>
+<div class="two"><div>
+<div class="drop"><input type="file" id="file" accept="image/*" aria-label="Material photo"><p class="mut">JPG or PNG, up to 5 MB</p></div>
+<div style="margin-top:16px"><label for="sq">Quantity</label><input id="sq" type="number" min="1" value="100"></div>
+<div class="err" id="serr" role="alert"></div></div>
+<div id="sres" class="c" hidden></div></div>
+<p class="mut" style="font-size:14px;margin-top:24px">Prototype note: detection here is a simple colour and sharpness check standing in for the pretrained image model, which connects through the Flask backend.</p>
+</section>
+
+<section class="v" id="v-market" hidden>
+<h2 style="margin-top:0">Marketplace</h2>
+<div class="bar"><input id="q" type="search" placeholder="Search, e.g. teak frames" aria-label="Search"><select id="fc" aria-label="Material"></select><select id="fa" aria-label="Your area"></select><select id="fs" aria-label="Sort"><option value="match">Best reuse match</option><option value="near">Nearest</option><option value="price">Lowest price</option></select><select id="fk" aria-label="Condition"><option value="">Any condition</option><option>Reusable</option><option>Damaged</option><option>Requires inspection</option></select></div>
+<div class="g" id="grid"></div><p id="pg" style="margin-top:20px"></p>
+</section>
+
+<section class="v" id="v-sell" hidden>
+<h2 style="margin-top:0">Sell materials</h2>
+<form id="sf" class="f" novalidate>
+<div class="w" id="sthumb"></div>
+<div><label for="sm">Material</label><select id="sm"></select></div>
+<div><label for="sc">Condition</label><select id="sc"><option>Reusable</option><option>Damaged</option><option>Requires inspection</option></select></div>
+<div class="w"><label for="st">Listing title</label><input id="st" placeholder="e.g. Red clay bricks from a demolished wall"></div>
+<div><label for="sqty">Quantity</label><input id="sqty" type="number" min="1"></div>
+<div><label for="sp">Price per unit (₹)</label><input id="sp" type="number" min="1"></div>
+<div class="w"><label for="sl">Location</label><select id="sl"></select></div>
+<div class="w"><label for="sd">Details (optional)</label><textarea id="sd" rows="3"></textarea></div>
+<div class="w"><div class="err" id="ferr" role="alert"></div><button class="btn" type="submit">Publish listing</button></div>
+</form>
+</section>
+
+<section class="v" id="v-detail" hidden><div id="det"></div></section>
+<section class="v" id="v-saved" hidden><h2 style="margin-top:0">Saved listings</h2><div class="g" id="sg"></div></section>
+<section class="v" id="v-account" hidden><h2 style="margin-top:0">Account</h2><div id="acb"></div></section>
+<section class="v" id="v-nf" hidden><h2 style="margin-top:0">Page not found</h2><p>That page doesn’t exist. <a href="#home">Back to home</a> or <a href="#market">browse the marketplace</a>.</p></section>
+
+<section class="v" id="v-dashboard" hidden>
+<h2 style="margin-top:0">Your dashboard</h2>
+<div class="g" id="stats"></div>
+<h2>Your listings</h2><div class="tw" id="mine"></div><h2>Recently viewed</h2><div class="g" id="rv"></div>
+</section>
+</main>
+<footer>BuildCycle · CMREC Sustainathon 2026 · front-end prototype with sample listings</footer>
+<div id="toast" role="status"></div><div class="modal" id="md" role="dialog" aria-modal="true"><div id="mb"></div></div><button id="top" class="btn" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script></body>
+</html>
