@@ -77,3 +77,30 @@ details.c{margin-bottom:10px}summary{cursor:pointer;font-weight:500}
 #matgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}#matgrid>.c{flex:0 0 240px;scroll-snap-align:start}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 @media(max-width:600px){.hero{padding:36px 22px}header{padding:10px 16px}main{padding:20px 16px 48px}}
+
+/* new features */
+main{zoom:var(--fs,1)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--lime);z-index:40}
+#net{position:fixed;top:0;left:0;right:0;background:#b3261e;color:#fff;text-align:center;padding:4px;z-index:50;display:none;font-size:14px}
+.skip{position:absolute;left:-999px;top:0;z-index:50;background:var(--lime);color:#173a2e;border:0;padding:8px 14px;font:inherit}
+.skip:focus{left:8px;top:8px}
+.compact .c{padding:12px}.compact main{padding-top:16px}.compact .g,.compact .steps{gap:8px}
+.reading header nav{opacity:.4}
+.reading main{max-width:720px;font-size:19px;line-height:1.8}
+.reading .hero{background:none;color:var(--ink);padding:0}.reading .hero h1{color:var(--ink)}
+.focus header,.focus footer,.focus #bc,.focus #fab,.focus #fp{display:none}
+body.rm *{animation:none!important;transition:none!important}
+#fab{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:8;width:48px;height:48px;border-radius:50%;padding:0;font-size:24px}
+.panel{position:fixed;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:8px;z-index:60;display:none;flex-direction:column;gap:2px;min-width:210px;box-shadow:0 8px 30px #0005}
+.panel.on{display:flex}
+#fp{left:20px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.panel button,#pl button{display:block;width:100%;background:none;border:0;color:var(--ink);font:inherit;text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer}
+.panel button:hover,.panel button:focus-visible,#pl button:hover,#pl .on{background:var(--card)}
+#pal{position:fixed;inset:0;background:#0009;display:none;justify-content:center;align-items:flex-start;padding-top:12vh;z-index:45}
+#pal.on{display:flex}
+#pal>div{background:var(--bg);width:min(560px,92vw);border-radius:16px;padding:12px}
+#pl{max-height:50vh;overflow:auto;margin-top:8px}
+.sp label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0}
+.sp input[type=checkbox],.sp input[type=color]{width:auto}
+.sp select{width:auto}
+#toast .ib{margin-left:8px}
